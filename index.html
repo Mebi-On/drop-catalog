@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalog</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HUD (always on top) -->
+  <button class="hud-btn hud-back" id="backBtn" aria-label="Back" hidden>
+    <span class="key">ESC</span> BACK
+  </button>
+  <button class="hud-btn hud-mute" id="muteBtn" aria-label="Toggle sound">SOUND: OFF</button>
+
+  <!-- 1. TITLE -->
+  <section class="screen" id="screen-title" data-screen="title">
+    <div class="title-wrap">
+      <h1 class="title-drop" id="dropName">XXX-XXX</h1>
+      <p class="title-sub" id="dropSub">catalog</p>
+      <p class="press-start">PRESS START</p>
+      <p class="hint">press any key or tap</p>
+    </div>
+  </section>
+
+  <!-- 2. SELECT YOUR CHARACTER -->
+  <section class="screen" id="screen-select" data-screen="select">
+    <header class="screen-head">
+      <h2>SELECT YOUR CHARACTER</h2>
+      <p class="sub-hint"><span class="key">←</span><span class="key">→</span> choose · <span class="key">ENTER</span> confirm</p>
+    </header>
+    <div class="card-row" id="charRow" role="listbox" aria-label="Characters"></div>
+
+    <!-- overlay: presets or pieces -->
+    <div class="overlay" id="modeOverlay" hidden>
+      <div class="overlay-card">
+        <p class="overlay-kicker" id="overlayModel">PLAYER</p>
+        <h3>HOW DO YOU WANT TO DRESS?</h3>
+        <div class="mode-options">
+          <button class="mode-btn" data-mode="presets">
+            <span class="mode-title">USE PRESETS</span>
+            <span class="mode-desc">Pick a ready-made fit</span>
+          </button>
+          <button class="mode-btn" data-mode="pieces">
+            <span class="mode-title">SELECT PIECES</span>
+            <span class="mode-desc">Build your own fit</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3a. SELECT PIECES -->
+  <section class="screen" id="screen-pieces" data-screen="pieces">
+    <header class="screen-head">
+      <h2>SELECT PIECES</h2>
+      <p class="sub-hint"><span class="key">↑</span><span class="key">↓</span> category · <span class="key">←</span><span class="key">→</span> piece · <span class="key">ENTER</span> confirm</p>
+      <p class="player-chip" id="piecesPlayer"></p>
+    </header>
+    <div class="rows" id="pieceRows"></div>
+  </section>
+
+  <!-- 3b. PRESETS -->
+  <section class="screen" id="screen-presets" data-screen="presets">
+    <header class="screen-head">
+      <h2>PRESETS</h2>
+      <p class="sub-hint"><span class="key">←</span><span class="key">→</span> choose · <span class="key">ENTER</span> confirm</p>
+      <p class="player-chip" id="presetsPlayer"></p>
+    </header>
+    <div class="card-row card-row--tall" id="presetRow" role="listbox" aria-label="Presets"></div>
+  </section>
+
+  <!-- 4. FINAL FIT -->
+  <section class="screen" id="screen-final" data-screen="final">
+    <div class="final-wrap">
+      <figure class="final-figure">
+        <img id="fitImg" alt="Final fit" />
+      </figure>
+      <div class="final-info">
+        <p class="final-kicker">FIT CONFIRMED</p>
+        <h2 id="finalTitle">PLAYER</h2>
+        <p class="final-sub" id="finalSub"></p>
+        <ul class="loadout" id="loadout"></ul>
+        <div class="final-actions">
+          <button class="btn" id="editFitBtn">EDIT FIT</button>
+          <button class="btn" id="changeCharBtn">CHANGE CHARACTER</button>
+          <button class="btn" id="downloadBtn">DOWNLOAD</button>
+          <button class="btn btn--ghost" id="playAgainBtn">PLAY AGAIN</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- shared confirm button -->
+  <button class="confirm-btn" id="confirmBtn" hidden>CONFIRM <span class="key">ENTER</span></button>
+
+  <!-- screen-change wipe -->
+  <div class="wipe" id="wipe" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
